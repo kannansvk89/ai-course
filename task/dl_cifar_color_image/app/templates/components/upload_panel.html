@@ -1,0 +1,65 @@
+<section class="panel card upload-panel" aria-labelledby="upload-heading">
+  <div class="panel-header">
+    <div>
+      <h2 id="upload-heading" class="panel-title">Upload Color Image</h2>
+      <p class="panel-subtitle">Drag &amp; drop or browse a color photo for 32&times;32 RGB CIFAR-10 inference</p>
+    </div>
+    <span class="format-badge">PNG &middot; JPG &middot; JPEG &middot; WEBP</span>
+  </div>
+
+  <div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="Upload image by clicking or dropping a file">
+    <input
+      id="file-input"
+      type="file"
+      accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp"
+      hidden
+    />
+
+    <div id="drop-zone-empty" class="drop-zone-empty">
+      <div class="upload-icon-wrap" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+          <path d="M12 16V4M12 4L7.5 8.5M12 4L16.5 8.5" stroke="#7C5CFC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M4 15.5V17.5C4 18.8807 5.11929 20 6.5 20H17.5C18.8807 20 20 18.8807 20 17.5V15.5" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </div>
+      <p class="drop-title">Drop your color image here, or <span class="browse-link">browse files</span></p>
+      <p class="drop-hint">Supports PNG, JPG, JPEG, WEBP &middot; Max {{ max_upload_mb }} MB &middot; Resized to 32&times;32 RGB</p>
+    </div>
+
+    <div id="preview-wrapper" class="preview-wrapper hidden">
+      <div class="preview-dual-grid">
+        <div class="preview-box">
+          <span class="preview-box-label">Original Upload</span>
+          <div class="preview-image-frame">
+            <img id="image-preview" class="preview-image" alt="Selected upload preview" />
+          </div>
+        </div>
+        <div class="preview-box preview-box-tensor">
+          <span class="preview-box-label">Model Input (32&times;32 RGB)</span>
+          <div class="preview-image-frame tensor-frame">
+            <canvas id="tensor-preview-canvas" width="32" height="32" class="tensor-canvas" aria-label="32 by 32 RGB model input preview"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="preview-meta">
+        <div class="preview-file-info">
+          <span id="preview-filename" class="preview-filename"></span>
+          <span id="preview-details" class="preview-details"></span>
+        </div>
+        <span class="preprocess-tag">RGB / 255.0 &rarr; (1, 32, 32, 3)</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="upload-error" class="inline-alert hidden" role="alert"></div>
+
+  <div class="upload-actions">
+    <button id="predict-btn" type="button" class="btn btn-primary" disabled>
+      <span class="btn-spinner hidden" id="predict-spinner" aria-hidden="true"></span>
+      <span id="predict-btn-text">Predict Class</span>
+    </button>
+    <button id="clear-current-btn" type="button" class="btn btn-secondary" disabled>
+      Clear Current
+    </button>
+  </div>
+</section>

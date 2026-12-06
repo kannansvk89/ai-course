@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="workspace-grid">
+    {% include "components/upload_panel.html" %}
+    {% include "components/result_panel.html" %}
+  </div>
+
+  {% include "components/history_section.html" %}
+{% endblock %}

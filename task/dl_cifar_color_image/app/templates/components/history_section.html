@@ -1,0 +1,20 @@
+<section class="panel card history-section" aria-labelledby="history-heading">
+  <div class="panel-header history-header">
+    <div>
+      <div class="history-title-row">
+        <h2 id="history-heading" class="panel-title">Recent Prediction History</h2>
+        <span id="history-count-badge" class="count-badge">0</span>
+      </div>
+      <p class="panel-subtitle">Session predictions stored locally in your browser (most recent first)</p>
+    </div>
+    <button id="clear-history-btn" type="button" class="btn btn-danger-ghost" disabled>
+      Clear History
+    </button>
+  </div>
+
+  <div id="history-empty-state" class="history-empty-state">
+    <p>Your prediction history is empty. Classify an image above to record predictions here.</p>
+  </div>
+
+  <div id="history-grid" class="history-grid hidden"></div>
+</section>

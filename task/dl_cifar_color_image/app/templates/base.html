@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}VisionAI — CIFAR-10 Color Image Classification{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <div class="bg-orb bg-orb-primary" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-secondary" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    {% include "components/header.html" %}
+    <main class="main-content">
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="app-footer">
+      <span>VisionAI &middot; Keras CIFAR-10 Pipeline: Input(32&times;32&times;3 RGB) &rarr; Flatten(3072) &rarr; Dense(100,30,10)</span>
+      <span class="footer-note">In-memory RGB inference only &middot; Uploaded images are never stored on the server.</span>
+    </footer>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+  {% include "components/confirm_modal.html" %}
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script>
+    window.APP_CONFIG = {
+      maxUploadBytes: {{ config['MAX_CONTENT_LENGTH'] | int }},
+      maxUploadMb: {{ max_upload_mb | tojson }},
+      classes: {{ classes | list | tojson }},
+      predictUrl: "{{ url_for('prediction.predict_image') }}",
+      healthUrl: "{{ url_for('prediction.health_check') }}"
+    };
+  </script>
+  <script src="{{ url_for('static', filename='js/upload.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/prediction.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

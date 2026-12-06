@@ -1,0 +1,61 @@
+<section class="panel card result-panel" aria-labelledby="result-heading">
+  <div class="panel-header">
+    <div>
+      <h2 id="result-heading" class="panel-title">Prediction Insights</h2>
+      <p class="panel-subtitle">Real-time softmax probability distribution across all 10 CIFAR-10 classes</p>
+    </div>
+    <span id="result-state-tag" class="subtle-tag">Awaiting Input</span>
+  </div>
+
+  <div id="result-empty-state" class="result-empty-state">
+    <div class="empty-visual" aria-hidden="true">
+      <svg width="42" height="42" viewBox="0 0 24 24" fill="none">
+        <path d="M4 18V10M10 18V6M16 18V13M22 18V8" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" />
+      </svg>
+    </div>
+    <h3>No Prediction Yet</h3>
+    <p>Upload a color image of an airplane, car, animal, ship, or truck and click <strong>Predict Class</strong> to view confidence scores and the full 10-class distribution.</p>
+  </div>
+
+  <div id="result-loading-state" class="result-loading-state hidden" aria-live="polite">
+    <div class="pulse-loader"></div>
+    <p>Running CIFAR-10 neural inference...</p>
+  </div>
+
+  <div id="result-content" class="result-content hidden">
+    <div class="hero-prediction">
+      <div class="hero-left">
+        <span class="hero-eyebrow">Predicted Class</span>
+        <div class="hero-label-row">
+          <span id="predicted-icon" class="predicted-icon" aria-hidden="true"></span>
+          <span id="predicted-label" class="predicted-label">—</span>
+          <span id="predicted-class-id" class="class-id-badge">Class #0</span>
+        </div>
+      </div>
+      <div class="hero-confidence">
+        <span class="hero-eyebrow">Confidence</span>
+        <span id="predicted-confidence" class="confidence-value">0.00%</span>
+      </div>
+    </div>
+
+    <div class="confidence-meter-track" aria-hidden="true">
+      <div id="confidence-meter-fill" class="confidence-meter-fill" style="width: 0%;"></div>
+    </div>
+
+    <div class="sub-section">
+      <h3 class="sub-heading">Top 3 Predictions</h3>
+      <div id="top-predictions-list" class="top-predictions-grid"></div>
+    </div>
+
+    <div class="sub-section">
+      <div class="sub-heading-row">
+        <h3 class="sub-heading">All Class Probabilities (0–9)</h3>
+        <span class="chart-legend-note">Sorted by confidence</span>
+      </div>
+      <div id="chart-canvas-wrap" class="chart-canvas-wrap hidden">
+        <canvas id="probability-chart" aria-label="CIFAR-10 class probability distribution chart"></canvas>
+      </div>
+      <div id="probability-bars" class="probability-bars"></div>
+    </div>
+  </div>
+</section>

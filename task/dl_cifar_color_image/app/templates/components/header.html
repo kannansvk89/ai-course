@@ -1,0 +1,62 @@
+{% set class_icons = {
+  'Airplane': '✈️',
+  'Automobile': '🚗',
+  'Bird': '🐦',
+  'Cat': '🐱',
+  'Deer': '🦌',
+  'Dog': '🐶',
+  'Frog': '🐸',
+  'Horse': '🐴',
+  'Ship': '🚢',
+  'Truck': '🚚'
+} %}
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand-group">
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5" stroke="url(#logoGrad)" stroke-width="2" />
+          <circle cx="9" cy="9" r="2" fill="#38BDF8" />
+          <path d="M4.5 17L9.5 12L13 15.5L16 12.5L19.5 16.5" stroke="#20C9A6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <defs>
+            <linearGradient id="logoGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#7C5CFC" />
+              <stop offset="1" stop-color="#38BDF8" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title-row">
+          <h1 class="brand-name">VisionAI</h1>
+          <span class="model-chip">{{ model_name }}</span>
+          <span class="arch-chip">32&times;32 RGB &middot; 10 Classes</span>
+        </div>
+        <p class="brand-subtitle">Intelligent CIFAR-10 Color Image Classification</p>
+      </div>
+    </div>
+
+    <div class="header-status-group">
+      <div
+        id="model-status-badge"
+        class="status-pill {{ 'status-ready' if model_ready else 'status-error' }}"
+        role="status"
+      >
+        <span class="status-dot"></span>
+        <span id="model-status-text">{{ 'Model Ready' if model_ready else 'Model Unavailable' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="class-strip" aria-label="Supported CIFAR-10 classes">
+    <span class="class-strip-label">CIFAR-10 Classes:</span>
+    <div class="class-pills">
+      {% for cls in classes %}
+        <span class="class-pill">
+          <span class="class-pill-icon" aria-hidden="true">{{ class_icons.get(cls, '🖼️') }}</span>
+          <span>{{ loop.index0 }}: {{ cls }}</span>
+        </span>
+      {% endfor %}
+    </div>
+  </div>
+</header>
