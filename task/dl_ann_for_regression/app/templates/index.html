@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Dashboard Hero & KPI Summary -->
+<section id="dashboard" class="mb-4">
+    <div class="hero-card glass-card p-4 p-lg-4 mb-4">
+        <div class="row align-items-center g-3">
+            <div class="col-lg-8">
+                <div class="d-inline-flex align-items-center gap-2 badge-soft-teal mb-2">
+                    <i class="bi bi-stars"></i>
+                    <span>Deep Learning Regression Analytics</span>
+                </div>
+                <h2 class="hero-title mb-2">Welcome to HomePrice AI</h2>
+                <p class="hero-subtitle mb-0">
+                    Estimate median owner-occupied home values (<strong>MEDV</strong>) across 13 Boston Housing indicators
+                    using your pre-trained Keras neural network and fitted StandardScaler pipeline.
+                </p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <a href="#price-prediction" class="btn btn-accent btn-lg px-4">
+                    <i class="bi bi-calculator me-2"></i>Run Price Estimate
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Three Summary Cards -->
+    <div class="row g-3 g-lg-4">
+        <div class="col-md-4">
+            <div class="kpi-card glass-card h-100">
+                <div class="d-flex align-items-start justify-content-between">
+                    <div>
+                        <span class="kpi-label">Model Status</span>
+                        <div class="kpi-value mt-1 {{ 'text-accent' if model_status.model_loaded else 'text-danger-custom' }}" id="kpiModelStatus">
+                            {{ 'Loaded' if model_status.model_loaded else 'Error' }}
+                        </div>
+                    </div>
+                    <span class="kpi-icon {{ 'kpi-icon-teal' if model_status.model_loaded else 'kpi-icon-danger' }}">
+                        <i class="bi {{ 'bi-check2-circle' if model_status.model_loaded else 'bi-exclamation-triangle' }}"></i>
+                    </span>
+                </div>
+                <p class="kpi-meta mb-0 mt-2">
+                    {% if model_status.model_loaded and model_status.architecture %}
+                        {{ model_status.architecture.layers }} layers · {{ "{:,}".format(model_status.architecture.total_params) }} params · {{ model_status.architecture.scaler_type }}
+                    {% else %}
+                        {{ model_status.error or 'Check model artifact configuration.' }}
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="kpi-card glass-card h-100">
+                <div class="d-flex align-items-start justify-content-between">
+                    <div>
+                        <span class="kpi-label">Number of Features</span>
+                        <div class="kpi-value mt-1 text-soft-blue">13</div>
+                    </div>
+                    <span class="kpi-icon kpi-icon-blue">
+                        <i class="bi bi-sliders"></i>
+                    </span>
+                </div>
+                <p class="kpi-meta mb-0 mt-2">
+                    Exact training order: CRIM through LSTAT (StandardScaler normalized)
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="kpi-card glass-card h-100">
+                <div class="d-flex align-items-start justify-content-between">
+                    <div>
+                        <span class="kpi-label">Predictions This Session</span>
+                        <div class="kpi-value mt-1 text-gold" id="sessionPredictionCount">0</div>
+                    </div>
+                    <span class="kpi-icon kpi-icon-gold">
+                        <i class="bi bi-graph-up-arrow"></i>
+                    </span>
+                </div>
+                <p class="kpi-meta mb-0 mt-2">
+                    Stored temporarily in your current browser session only
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Prediction Form & Result Workspace -->
+<section id="price-prediction" class="mb-4">
+    <div class="row g-4 align-items-start">
+        <div class="col-xl-7">
+            {% include "components/prediction_form.html" %}
+        </div>
+        <div class="col-xl-5">
+            {% include "components/prediction_result.html" %}
+        </div>
+    </div>
+</section>
+
+<!-- Recent Prediction History -->
+<section id="prediction-history" class="mb-4">
+    {% include "components/prediction_history.html" %}
+</section>
+
+<!-- About Model Section -->
+<section id="about-model" class="mb-4">
+    <div class="glass-card p-4">
+        <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2 mb-3">
+            <div>
+                <span class="section-eyebrow">Model Documentation</span>
+                <h3 class="section-title mb-0">About the Model &amp; Boston Housing Dataset</h3>
+            </div>
+            <span class="badge-soft-gold">Historical 1978 Benchmark</span>
+        </div>
+
+        <div class="row g-4 mb-4">
+            <div class="col-lg-6">
+                <div class="info-subcard h-100">
+                    <h4 class="h6 fw-semibold text-white-custom mb-2">
+                        <i class="bi bi-database me-2 text-accent"></i>Dataset &amp; Regression Task
+                    </h4>
+                    <p class="small text-secondary-custom mb-2">
+                        The Boston Housing dataset originates from the 1978 study by Harrison and Rubinfeld covering
+                        506 census tracts in the Boston metropolitan area. Each observation captures 13 neighborhood,
+                        structural, environmental, and socioeconomic attributes.
+                    </p>
+                    <p class="small text-secondary-custom mb-0">
+                        This application performs <strong class="text-white-custom">continuous regression</strong> using your
+                        pre-trained Keras Artificial Neural Network (Sequential architecture:
+                        <code>13 → 64 → 32 → 16 → 1</code>) paired with the exact fitted <code>StandardScaler</code>
+                        from training.
+                    </p>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="info-subcard h-100">
+                    <h4 class="h6 fw-semibold text-white-custom mb-2">
+                        <i class="bi bi-currency-dollar me-2 text-gold"></i>Understanding MEDV &amp; Limitations
+                    </h4>
+                    <p class="small text-secondary-custom mb-2">
+                        The target variable <strong class="text-white-custom">MEDV</strong> represents the median value
+                        of owner-occupied homes expressed in <strong class="text-white-custom">thousands of USD</strong>
+                        (for example, a predicted MEDV of <code>24.50</code> corresponds to <code>$24,500</code>).
+                    </p>
+                    <div class="alert-historical mb-0">
+                        <i class="bi bi-info-circle-fill me-2"></i>
+                        <span>
+                            <strong>Historical Notice:</strong> Because the dataset reflects 1970s Boston census data
+                            (including the legacy <code>B</code> demographic index), outputs are strictly educational
+                            model estimates and are not suitable for modern real-estate appraisal without retraining
+                            and domain validation.
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h4 class="h6 fw-semibold text-white-custom mb-3">13 Input Features Reference (Exact Training Order)</h4>
+        <div class="table-responsive">
+            <table class="table table-dark-custom table-sm align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Feature</th>
+                        <th>Description</th>
+                        <th>Dataset Range</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for feat in features %}
+                    <tr>
+                        <td class="text-secondary-custom">{{ loop.index }}</td>
+                        <td><code class="feature-code">{{ feat.name }}</code></td>
+                        <td class="text-secondary-custom">{{ feat.description }}</td>
+                        <td class="text-nowrap small text-accent">{{ feat.dataset_range }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    window.HOMEPRICE_CONFIG = {
+        features: {{ features | tojson }},
+        samples: {{ samples | tojson }},
+        modelLoaded: {{ model_status.model_loaded | tojson }}
+    };
+</script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% endblock %}

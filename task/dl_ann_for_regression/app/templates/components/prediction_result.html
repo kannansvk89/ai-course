@@ -1,0 +1,72 @@
+<div class="glass-card p-4 result-sticky-card" id="predictionResultCard">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+        <div>
+            <span class="section-eyebrow">Model Output</span>
+            <h3 class="section-title mb-0">Predicted House Value</h3>
+        </div>
+        <span class="result-currency-badge" aria-hidden="true">
+            <i class="bi bi-currency-dollar"></i>
+        </span>
+    </div>
+
+    <!-- Empty State -->
+    <div id="resultEmptyState" class="result-empty-state text-center py-5">
+        <div class="empty-orb mx-auto mb-3">
+            <i class="bi bi-house-check fs-3 text-accent"></i>
+        </div>
+        <h4 class="h6 fw-semibold text-white-custom mb-2">Ready for Valuation</h4>
+        <p class="small text-secondary-custom mb-0 px-3">
+            Enter all 13 property features or choose a sample profile, then click
+            <strong class="text-white-custom">Predict House Price</strong> to view the model's MEDV estimate.
+        </p>
+    </div>
+
+    <!-- Active Prediction Result -->
+    <div id="resultActiveState" class="d-none">
+        <div class="price-display-box mb-3">
+            <div class="d-flex align-items-center justify-content-between mb-1">
+                <span class="small text-secondary-custom">Estimated Median Value</span>
+                <span class="badge-soft-teal" id="resultSourceBadge">Manual Input</span>
+            </div>
+            <div class="predicted-price-value" id="predictedUsdDisplay">$0</div>
+            <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
+                <span class="medv-pill">
+                    MEDV: <strong id="predictedMedvDisplay">0.00</strong> ($1,000s)
+                </span>
+                <span class="xsmall text-secondary-custom" id="predictedTimestampDisplay">--</span>
+            </div>
+        </div>
+
+        <div class="prediction-summary-box mb-3">
+            <p class="small text-secondary-custom mb-2" id="predictionSummaryText">
+                The trained Keras regression model predicts a median owner-occupied home value (MEDV) of
+                <strong class="text-white-custom" id="summaryMedvInline">0.00</strong> thousand USD.
+            </p>
+            <p class="xsmall text-gold mb-0">
+                <i class="bi bi-exclamation-circle me-1"></i>
+                Model estimate based on historical 1978 Boston Housing data, not a current real-estate appraisal.
+            </p>
+        </div>
+
+        <!-- Compact Visualization of 13 Submitted Features -->
+        <div class="feature-viz-box mb-3">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+                <span class="small fw-semibold text-white-custom">Submitted 13-Feature Profile</span>
+                <span class="xsmall text-secondary-custom">Relative to dataset range</span>
+            </div>
+            <div class="chart-container-compact">
+                <canvas id="submittedFeaturesChart" aria-label="Submitted 13 feature values chart"></canvas>
+            </div>
+            <div id="submittedFeaturesChips" class="feature-chips-grid mt-3"></div>
+        </div>
+
+        <div class="d-flex flex-column flex-sm-row gap-2">
+            <button type="button" class="btn btn-accent flex-fill" id="makeAnotherPredictionBtn">
+                <i class="bi bi-plus-circle me-2"></i>Make Another Prediction
+            </button>
+            <button type="button" class="btn btn-outline-slate" id="clearPredictionBtn">
+                <i class="bi bi-x-circle me-2"></i>Clear Prediction
+            </button>
+        </div>
+    </div>
+</div>

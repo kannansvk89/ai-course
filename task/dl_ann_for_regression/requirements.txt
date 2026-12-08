@@ -1,0 +1,9 @@
+Flask>=3.0,<4.0
+tensorflow>=2.16,<2.22
+numpy>=1.26,<3.0
+scikit-learn>=1.5,<2.0
+joblib>=1.4,<2.0
+python-dotenv>=1.0,<2.0
+gunicorn>=22.0,<24.0; sys_platform != 'win32'
+waitress>=3.0,<4.0; sys_platform == 'win32'
+pytest>=8.0,<10.0

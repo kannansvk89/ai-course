@@ -1,0 +1,141 @@
+<div class="glass-card p-4">
+    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4">
+        <div>
+            <span class="section-eyebrow">Property Input Parameters</span>
+            <h3 class="section-title mb-1">13-Feature Valuation Form</h3>
+            <p class="small text-secondary-custom mb-0">
+                All 13 features are required in exact model order. Dataset ranges shown are illustrative only.
+            </p>
+        </div>
+
+        <!-- Input Mode Switcher -->
+        <div class="mode-switcher" role="group" aria-label="Input Mode Selection">
+            <button type="button" class="btn mode-btn active" id="modeManualBtn" data-mode="manual">
+                <i class="bi bi-pencil-square me-1"></i>Manual Input
+            </button>
+            <button type="button" class="btn mode-btn" id="modeSampleBtn" data-mode="sample">
+                <i class="bi bi-collection me-1"></i>Sample Input
+            </button>
+        </div>
+    </div>
+
+    <!-- Sample Profile Drawer (Visible in Sample Input Mode) -->
+    <div id="sampleSelectorPanel" class="sample-panel mb-4 d-none">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-7">
+                <label for="sampleProfileSelect" class="form-label small fw-semibold text-white-custom">
+                    Select Predefined Sample Profile
+                </label>
+                <select id="sampleProfileSelect" class="form-select custom-input">
+                    <option value="">-- Choose a sample property profile --</option>
+                    {% for key, profile in samples.items() %}
+                    <option value="{{ key }}">{{ profile.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-5">
+                <div id="sampleProfileMeta" class="small text-secondary-custom">
+                    Select a profile above to auto-populate all 13 feature fields.
+                </div>
+            </div>
+        </div>
+        <div class="sample-disclaimer mt-3">
+            <i class="bi bi-info-circle me-2 text-gold"></i>
+            <span>
+                These are <strong>illustrative sample inputs</strong> derived from historical dataset patterns and are
+                not guaranteed market valuations. You may edit any populated value before predicting.
+            </span>
+        </div>
+    </div>
+
+    <!-- API / Form Level Alert -->
+    <div id="formAlertBanner" class="alert alert-danger-custom d-none mb-4" role="alert">
+        <div class="d-flex align-items-start gap-2">
+            <i class="bi bi-exclamation-octagon-fill mt-1"></i>
+            <div id="formAlertMessage">Please review the highlighted fields and try again.</div>
+        </div>
+    </div>
+
+    <form id="predictionForm" novalidate>
+        <div class="row g-3">
+            {% for feat in features %}
+            <div class="col-sm-6">
+                <div class="feature-field-card h-100">
+                    <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+                        <label for="field_{{ feat.name }}" class="form-label fw-semibold mb-0 small text-white-custom">
+                            <span class="feature-index">{{ loop.index }}.</span>
+                            {{ feat.label }}
+                            <span class="text-danger-custom" aria-hidden="true">*</span>
+                        </label>
+                        <button
+                            type="button"
+                            class="btn-tooltip"
+                            data-bs-toggle="tooltip"
+                            data-bs-placement="top"
+                            title="{{ feat.tooltip }}"
+                            aria-label="Info about {{ feat.name }}"
+                        >
+                            <i class="bi bi-info-circle"></i>
+                        </button>
+                    </div>
+
+                    <p class="feature-desc mb-2">{{ feat.description }}</p>
+
+                    {% if feat.name == 'CHAS' %}
+                    <select
+                        id="field_{{ feat.name }}"
+                        name="{{ feat.name }}"
+                        class="form-select custom-input feature-input"
+                        required
+                    >
+                        <option value="">Select 0 or 1...</option>
+                        <option value="0">0 — Not on Charles River</option>
+                        <option value="1">1 — Bounds Charles River</option>
+                    </select>
+                    {% else %}
+                    <div class="input-group input-group-sm">
+                        <input
+                            type="number"
+                            id="field_{{ feat.name }}"
+                            name="{{ feat.name }}"
+                            class="form-control custom-input feature-input"
+                            step="{{ feat.step }}"
+                            {% if feat.min is not none %}min="{{ feat.min }}"{% endif %}
+                            {% if feat.max is not none %}max="{{ feat.max }}"{% endif %}
+                            placeholder="e.g., {{ feat.example }}"
+                            required
+                        >
+                        <span class="input-group-text custom-input-addon">{{ feat.unit }}</span>
+                    </div>
+                    {% endif %}
+
+                    <div class="d-flex justify-content-between align-items-center mt-1">
+                        <span class="xsmall text-secondary-custom">Dataset range: {{ feat.dataset_range }}</span>
+                    </div>
+                    <div class="invalid-feedback" id="error_{{ feat.name }}"></div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center justify-content-between gap-3 mt-4 pt-3 border-top border-subtle">
+            <button type="button" class="btn btn-outline-slate" id="resetFormBtn">
+                <i class="bi bi-arrow-counterclockwise me-2"></i>Reset Form
+            </button>
+            <button
+                type="submit"
+                class="btn btn-accent btn-lg px-4"
+                id="predictSubmitBtn"
+                {% if not model_status.model_loaded %}disabled{% endif %}
+            >
+                <span class="btn-label">
+                    <i class="bi bi-lightning-charge-fill me-2"></i>Predict House Price
+                </span>
+                <span class="btn-spinner d-none">
+                    <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                    Predicting...
+                </span>
+            </button>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,5 @@
+Prompt Cifar10 image classification 
+-------------------------------------
+I want to build a MNIST webapp and deploy using Flask. Act as a prompt engineer and give me a detailed prompt to build this webapp in Antigravity, where I can upload image to predict the number, option to clear previous search. I need a beautiful UI/UX with premium colors. Follow a production grade folder structure. Give me the detailed Prompt now.
+
+start using prompt.md file and build the webapp
